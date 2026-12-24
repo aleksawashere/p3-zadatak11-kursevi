@@ -15,6 +15,13 @@
       "when": 1797534397730,
       "tag": "0001_yielding_rhodey",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798069791227,
+      "tag": "0002_mushy_hawkeye",
+      "breakpoints": true
     }
   ]
 }

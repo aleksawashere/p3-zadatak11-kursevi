@@ -1,3 +1,7 @@
 FROM node:24-alpine
 WORKDIR /app
-# ZAHTEV 1: dopuniti Dockerfile (paketi pa kod, port 3000, razvojni server)
+COPY package*.json ./
+RUN npm install
+COPY . .
+EXPOSE 3000
+CMD ["npm", "run", "dev"]

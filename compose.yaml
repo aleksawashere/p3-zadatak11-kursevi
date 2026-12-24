@@ -1,1 +1,41 @@
-# ZAHTEV 2: napisati compose.yaml (naziv aplikacije: username-kursevi, servisi web i database)
+name: pg20220043-kursevi
+
+services:
+  web:
+    image: pg20220043-web
+    container_name: pg20220043-app
+    env_file:
+      - ./env/web.env
+    ports:
+      - "3000:3000"
+    networks:
+      - pg20220043-mreza
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/.next
+    depends_on:
+      database:
+        condition: service_healthy
+
+  database:
+    image: postgres:17
+    container_name: pg20220043-baza
+    env_file:
+      - ./env/database.env
+    networks:
+      - pg20220043-mreza
+    volumes:
+      - pg20220043-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U student -d kursevi"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+networks:
+  pg20220043-mreza:
+    name: pg20220043-mreza
+
+volumes:
+  pg20220043-pgdata:
