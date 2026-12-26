@@ -13,18 +13,21 @@ export default function EnrollmentForm({ courseId }: { courseId: string }) {
         e.preventDefault();
         setError("");
 
+        // ZAHTEV 8: poslati POST sa studentName i indexNumber
         const res = await fetch(`/api/courses/${courseId}/enrollments`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ studentName, indexNumber }),
         });
 
+        // ZAHTEV 8: neuspeh, upisati poruku iz odgovora u error
         if (!res.ok) {
             const data = await res.json();
             setError(data.error);
             return;
         }
 
+        // ZAHTEV 8: uspeh, isprazniti polja i osvežiti stranicu
         setStudentName("");
         setIndexNumber("");
         router.refresh();

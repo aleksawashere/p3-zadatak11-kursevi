@@ -1,9 +1,12 @@
+# ZAHTEV 2: svuda umesto xx00000000 upisati svoj username
 name: pg20220043-kursevi
 
 services:
   web:
+    # bez build: koristi se imidž iz zahteva 1
     image: pg20220043-web
     container_name: pg20220043-app
+    # ZAHTEV 2: env fajl i port
     env_file:
       - ./env/web.env
     ports:
@@ -14,6 +17,7 @@ services:
       - .:/app
       - /app/node_modules
       - /app/.next
+    # ZAHTEV 2: web se pokreće tek kada je baza zdrava
     depends_on:
       database:
         condition: service_healthy
@@ -25,6 +29,7 @@ services:
       - ./env/database.env
     networks:
       - pg20220043-mreza
+    # ZAHTEV 2: volumen za podatke
     volumes:
       - pg20220043-pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -38,4 +43,5 @@ networks:
     name: pg20220043-mreza
 
 volumes:
+  # ZAHTEV 2: deklaracija volumena
   pg20220043-pgdata:
