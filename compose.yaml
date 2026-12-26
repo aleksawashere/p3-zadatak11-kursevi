@@ -1,1 +1,39 @@
-# ZAHTEV 2: napisati compose.yaml (naziv aplikacije: username-kursevi, servisi web i database)
+# ZAHTEV 2: svuda umesto xx00000000 upisati svoj username
+name: xx00000000-kursevi
+
+services:
+  web:
+    # bez build: koristi se imidž iz zahteva 1
+    image: xx00000000-web
+    container_name: xx00000000-app
+    # ZAHTEV 2: env fajl i port
+
+    networks:
+      - xx00000000-mreza
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/.next
+    # ZAHTEV 2: web se pokreće tek kada je baza zdrava
+
+  database:
+    image: postgres:17
+    container_name: xx00000000-baza
+    env_file:
+      - ./env/database.env
+    networks:
+      - xx00000000-mreza
+    # ZAHTEV 2: volumen za podatke
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U student -d kursevi"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+networks:
+  xx00000000-mreza:
+    name: xx00000000-mreza
+
+volumes:
+  # ZAHTEV 2: deklaracija volumena

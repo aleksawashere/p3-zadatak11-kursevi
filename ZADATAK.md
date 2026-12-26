@@ -17,7 +17,7 @@ Vežba za P3: Docker 5, Next.js 15, Git 5 · Vreme za izradu: 60 minuta
    2. Port na lokalnoj mašini: 3000
    3. Nastavnici i kursevi već rade. GET /api/courses/[id] vraća jedan kurs. Seed ubacuje 3 kursa.
    4. Tip EnrollmentDto je u `src/shared/types.ts`.
-5. **NAPOMENE:** Ako aplikacija nije pokrenuta u trenutku provere, zahtevi 4–8 nose 0 poena.
+5. **NAPOMENE:** Kod se **samo dopisuje** ispod komentara ZAHTEV n. Jedino se **xx00000000** zamenjuje svojim username-om. Ako aplikacija nije pokrenuta u trenutku provere, zahtevi 4–8 nose 0 poena.
 6. **Uspešno urađen zadatak će imati: 1 imidž, 2 kontejnera, 1 imenovani volumen i 1 mrežu**
 7. **Nakon završenog zadatka:**
    1. Pokrenuti skriptu checkit-kursevi.sh komandom
@@ -33,27 +33,19 @@ Vežba za P3: Docker 5, Next.js 15, Git 5 · Vreme za izradu: 60 minuta
 
 ### Docker (5 poena)
 
-**Zahtev 1** (1 p.) Dopuniti **Dockerfile**: prvo paketi (package.json i package-lock.json), pa ostatak projekta. Dokumentovati port. Za pokretanje koristiti **npm run dev** (oblik niza). Kreirati **imidž** čiji je naziv u formatu **username-web**.
+**Zahtev 1** (1 p.) Dopuniti **Dockerfile**: instalirati pakete, dokumentovati port aplikacije i pokrenuti **npm run dev** (oblik niza). Kreirati **imidž** čiji je naziv u formatu **username-web**.
 
-**Zahtev 2** (3 p.) Kreirati **compose.yaml**. Naziv aplikacije je **username-kursevi**, a servisi su web i database.
+**Zahtev 2** (3 p.) Dopuniti **compose.yaml**.
 
-1. Servis **web**:
-   1. imidž **username-web** kreiran u zahtevu 1 (**bez build**), kontejner **username-app**
-   2. env fajl `./env/web.env`, port iz preduslova
-   3. volumeni: projekat na `/app`, i posebno `/app/node_modules` i `/app/.next`
-   4. pokreće se tek kada je baza **zdrava**
-2. Servis **database**:
-   1. imidž **postgres:17**, kontejner **username-baza**, env fajl `./env/database.env`
-   2. volumen username-pgdata:/var/lib/postgresql/data
-   3. provera: pg_isready -U student -d kursevi
-3. Oba servisa su na mreži čiji je naziv eksplicitno definisan u formatu **username-mreza**.
-4. U `env/web.env` (DATABASE_URL) za host postaviti ime kontejnera baze.
+1. Umesto **xx00000000** svuda upisati svoj username, i u `compose.yaml` i u `env/web.env`.
+2. Servis **web**: koristi imidž iz zahteva 1 (**bez build**). Dodati env fajl `./env/web.env` i port iz preduslova. Pokreće se tek kada je baza **zdrava**.
+3. Servis **database**: volumen **username-pgdata** na `/var/lib/postgresql/data`. Deklarisati ga na dnu fajla.
 
 **Zahtev 3** (1 p.) Pokrenuti aplikaciju Docker Compose-om u **detached** modu. U kontejneru web izvršiti npm skripte **db:migrate** i **db:seed**.
 
 ### Next.js (15 poena)
 
-**Zahtev 4** (3 p.) U `src/db/schema.ts` kreirati tabelu **enrollments**, pa generisati i primeniti migraciju.
+**Zahtev 4** (3 p.) U `src/db/schema.ts` dopuniti tabelu **enrollments**, pa generisati i primeniti migraciju.
 
 | Polje | Kolona | Tip i pravila |
 |---|---|---|
@@ -63,25 +55,25 @@ Vežba za P3: Docker 5, Next.js 15, Git 5 · Vreme za izradu: 60 minuta
 | indexNumber | index_number | tekst do 20 znakova, obavezno |
 | createdAt | created_at | datum i vreme, podrazumevano trenutno vreme |
 
-**Zahtev 5** (3 p.) Kreirati **GET /api/courses/[id]/enrollments** (`src/app/api/courses/[id]/enrollments/route.ts`).
+**Zahtev 5** (3 p.) Dopuniti **GET /api/courses/[id]/enrollments** (`src/app/api/courses/[id]/enrollments/route.ts`).
 
 1. Vraća prijave za taj kurs, sortirane po imenu studenta, sa poljima id, studentName i indexNumber.
 2. Kurs ne postoji: **404** i { error: "Kurs ne postoji" }.
 
-**Zahtev 6** (3 p.) U istom fajlu kreirati **POST**, koji prima studentName i indexNumber. Provere idu ovim redom:
+**Zahtev 6** (3 p.) U istom fajlu dopuniti **POST**, koji prima studentName i indexNumber. Provere idu ovim redom:
 
 1. ime ili broj indeksa je prazan: **400** i poruka u polju error
 2. kurs ne postoji: **404** i { error: "Kurs ne postoji" }
 3. student sa tim brojem indeksa je već prijavljen na taj kurs: **409** i { error: "Student je već prijavljen" }
 4. inače upis: **201** i nova prijava
 
-**Zahtev 7** (3 p.) Kreirati stranicu **/kursevi/[id]** (`src/app/kursevi/[id]/page.tsx`).
+**Zahtev 7** (3 p.) Dopuniti stranicu **/kursevi/[id]** (`src/app/kursevi/[id]/page.tsx`).
 
 1. Kurs i prijave učitava sa ruta (adresa u API_URL, bez keširanja).
 2. Prikazuje naslov kursa, ime nastavnika, **Prijavljeno: 3** (broj prijava) i listu. Bez prijava: **Nema prijavljenih.**
 3. Ako kurs ne postoji: **Kurs nije pronađen.**
 
-**Zahtev 8** (3 p.) Kreirati komponente u `src/components`:
+**Zahtev 8** (3 p.) Dopuniti komponente u `src/components`:
 
 1. **EnrollmentItem** (studentName, indexNumber): prikazuje ime i indeks. Primer: Ana Anić (2024/0001). Stranica njome prikazuje svaku prijavu.
 2. **EnrollmentForm** (courseId): klijentska forma sa dva polja i dugmetom **Prijavi studenta**. Šalje POST. Neuspeh: prikazuje error. Uspeh: prazni polja i poziva router.refresh(). Stranica je prikazuje ispod liste.

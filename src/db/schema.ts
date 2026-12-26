@@ -17,4 +17,8 @@ export const courses = pgTable("courses", {
     createdAt: timestamp("created_at").defaultNow(),
 });
 
-// ZAHTEV 4: tabela enrollments
+// enrollments: tabela za zahtev 4
+export const enrollments = pgTable("enrollments", {
+    id: uuid().primaryKey().defaultRandom(),
+    // ZAHTEV 4: kolone courseId, studentName, indexNumber i createdAt
+});
